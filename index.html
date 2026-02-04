@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <title>For You 💜</title>
+  <style>
+    :root{
+      --bg1:#0b0b14;
+      --bg2:#14142a;
+      --card:#0f1020cc;
+      --stroke:#ffffff1f;
+      --text:#f6f3ff;
+      --muted:#cfc7ffcc;
+      --accent:#d6b44a;  /* gold */
+      --accent2:#7c4dff; /* purple */
+      --good:#35d07f;
+      --shadow: 0 20px 60px rgba(0,0,0,.55);
+      --radius: 22px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 900px at 20% 10%, rgba(124,77,255,.35), transparent 60%),
+        radial-gradient(900px 700px at 80% 30%, rgba(214,180,74,.25), transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    a{color:inherit}
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px 16px 48px;
+    }
+
+    .card{
+      width:min(980px, 100%);
+      background:var(--card);
+      border:1px solid var(--stroke);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(10px);
+      overflow:hidden;
+      position:relative;
+    }
+
+    header{
+      padding:28px 24px 16px;
+      border-bottom:1px solid var(--stroke);
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+
+    .title{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+
+    h1{
+      margin:0;
+      font-size: clamp(22px, 4vw, 34px);
+      letter-spacing:.2px;
+      line-height:1.15;
+    }
+
+    .subtitle{
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      border:1px solid var(--stroke);
+      padding:10px 12px;
+      border-radius:999px;
+      color:var(--muted);
+      background:#0b0b1480;
+      user-select:none;
+    }
+
+    main{
+      padding:22px 24px 28px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:18px;
+    }
+
+    @media (max-width: 860px){
+      main{grid-template-columns: 1fr}
+    }
+
+    .panel{
+      border:1px solid var(--stroke);
+      border-radius:18px;
+      padding:18px;
+      background:#0b0b1488;
+    }
+
+    .panel h2{
+      margin:0 0 10px;
+      font-size:18px;
+      letter-spacing:.2px;
+    }
+
+    .panel p{
+      margin:0 0 12px;
+      color:var(--muted);
+      line-height:1.55;
+      font-size:14.5px;
+    }
+
+    .btn{
+      appearance:none;
+      border:0;
+      padding:12px 14px;
+      border-radius:14px;
+      font-weight:600;
+      cursor:pointer;
+      color:#0b0b14;
+      background: linear-gradient(135deg, var(--accent), #ffe39a);
+      box-shadow: 0 12px 30px rgba(214,180,74,.22);
+    }
+    .btn:focus{outline:3px solid rgba(124,77,255,.45); outline-offset:2px}
+    .btn:active{transform: translateY(1px)}
+    .btn.secondary{
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--stroke);
+      box-shadow:none;
+    }
+
+    .row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .reasons{
+      margin:10px 0 0;
+      padding:0;
+      list-style:none;
+      display:grid;
+      gap:10px;
+    }
+    .reason{
+      padding:12px 12px;
+      border:1px solid var(--stroke);
+      border-radius:14px;
+      background:#0f1020aa;
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:999px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      margin-top:6px;
+      flex:0 0 auto;
+    }
+
+    .big{
+      font-size: clamp(16px, 2vw, 18px);
+      line-height:1.55;
+      color:var(--text);
+    }
+
+    /* lock overlay */
+    .lock{
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      background: radial-gradient(1200px 900px at 50% 30%, rgba(124,77,255,.32), rgba(11,11,20,.92));
+      backdrop-filter: blur(12px);
+      z-index: 50;
+    }
+
+    .lockbox{
+      width:min(720px, 100%);
+      border-radius:22px;
+      border:1px solid var(--stroke);
+      background:#0b0b14cc;
+      box-shadow: var(--shadow);
+      padding:22px 18px;
+      text-align:center;
+    }
+
+    .heart{
+      font-size:38px;
+      filter: drop-shadow(0 10px 18px rgba(124,77,255,.25));
+      margin-bottom:10px;
+    }
+
+    .countdown{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:10px;
+      margin:14px 0 10px;
+    }
+    @media (max-width: 520px){
+      .countdown{grid-template-columns: repeat(2,1fr)}
+    }
+    .timebox{
+      border:1px solid var(--stroke);
+      border-radius:16px;
+      padding:12px 10px;
+      background:#0f1020aa;
+    }
+    .timebox .num{
+      font-size:26px;
+      font-weight:800;
+      letter-spacing:.2px;
+    }
+    .timebox .label{
+      font-size:12px;
+      color:var(--muted);
+      margin-top:2px;
+    }
+
+    .hint{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.5;
+      margin:10px 0 0;
+    }
+
+    .unlocking{
+      animation: fadeOut .9s ease forwards;
+    }
+
+    @keyframes fadeOut{
+      to{opacity:0; transform: scale(1.02); visibility:hidden}
+    }
+
+    /* confetti-ish hearts (simple) */
+    .floaters{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:1;
+    }
+    .floater{
+      position:absolute;
+      top:110%;
+      font-size:18px;
+      opacity:.0;
+      animation: rise 6.5s linear infinite;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,.35));
+    }
+    @keyframes rise{
+      0%{ transform: translateY(0) translateX(0) rotate(0deg); opacity:0; }
+      10%{ opacity:.8; }
+      90%{ opacity:.6; }
+      100%{ transform: translateY(-140vh) translateX(60px) rotate(18deg); opacity:0; }
+    }
+
+    /* reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .floater{display:none}
+      .unlocking{animation:none}
+      .btn:active{transform:none}
+    }
+
+    /* hidden */
+    .hidden{display:none !important}
+  </style>
+</head>
+<body>
+  <div class="floaters" aria-hidden="true" id="floaters"></div>
+
+  <div class="wrap">
+    <div class="card" id="app">
+      <header>
+        <div class="title">
+          <h1>For you, always 💜</h1>
+          <div class="subtitle" id="subtitle">
+            A tiny place I made for us.
+          </div>
+        </div>
+        <div class="pill" id="statusPill">🔒 Locked until Feb 14</div>
+      </header>
+
+      <main id="content" aria-hidden="true">
+        <section class="panel">
+          <h2>Open your letter</h2>
+          <p>
+            This will unlock on Valentine’s Day. When it does, tap the button below.
+          </p>
+
+          <div class="row">
+            <button class="btn" id="openLetterBtn" disabled>Open letter ✨</button>
+            <button class="btn secondary" id="copyBtn" disabled>Copy sweet note</button>
+          </div>
+
+          <div class="panel" style="margin-top:14px;">
+            <h2>Letter</h2>
+            <p class="big" id="letter">
+              (Locked) I’m saving this for Valentine’s Day.
+            </p>
+          </div>
+        </section>
+
+        <aside class="panel">
+          <h2>Why I adore you</h2>
+          <p>Just a few reasons. We can add more anytime.</p>
+
+          <ul class="reasons" id="reasons">
+            <li class="reason"><span class="dot"></span><span>You make my days feel lighter.</span></li>
+            <li class="reason"><span class="dot"></span><span>Your laugh is my favorite sound.</span></li>
+            <li class="reason"><span class="dot"></span><span>I feel safe being myself with you.</span></li>
+            <li class="reason"><span class="dot"></span><span>Even the quiet moments with you feel full.</span></li>
+          </ul>
+
+          <div class="panel" style="margin-top:14px;">
+            <h2>One button, one kiss</h2>
+            <p>Press it as many times as you want 😌</p>
+            <div class="row">
+              <button class="btn" id="kissBtn" disabled>Send a kiss 💋</button>
+              <div class="pill" id="kissCount">0 kisses</div>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <!-- LOCK OVERLAY -->
+      <div class="lock" id="lock" role="dialog" aria-modal="true" aria-label="Countdown lock screen">
+        <div class="lockbox">
+          <div class="heart">💜✨</div>
+          <h2 style="margin:0 0 6px;">It unlocks on Valentine’s Day</h2>
+          <div style="color:var(--muted); font-size:14px;">
+            Montreal time • Feb 14, 2026 • 00:00
+          </div>
+
+          <div class="countdown" aria-live="polite" aria-atomic="true">
+            <div class="timebox"><div class="num" id="d">--</div><div class="label">Days</div></div>
+            <div class="timebox"><div class="num" id="h">--</div><div class="label">Hours</div></div>
+            <div class="timebox"><div class="num" id="m">--</div><div class="label">Minutes</div></div>
+            <div class="timebox"><div class="num" id="s">--</div><div class="label">Seconds</div></div>
+          </div>
+
+          <p class="hint" id="hint">
+            You can look around, but you can’t click anything yet. 💛
+          </p>
+
+          <div class="row" style="justify-content:center; margin-top:12px;">
+            <button class="btn secondary" id="previewBtn" type="button">
+              View (still locked)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // ====== CONFIG ======
+  // Valentine unlock moment in America/Montreal: Feb 14, 2026 00:00:00
+  // We compute it in that timezone via Intl tricks.
+  const TIME_ZONE = "America/Montreal";
+  const UNLOCK_Y = 2026, UNLOCK_M = 2, UNLOCK_D = 14; // month is human (2 = Feb)
+
+  // Customizable text:
+  const GIRLFRIEND_NAME = "Mimi"; // change to her name (e.g., "Sophie")
+  const YOUR_NAME = "Mick";          // change if you want
+
+  const FINAL_LETTER = `
+Happy Valentine’s Day, ${GIRLFRIEND_NAME}.
+
+I made this little page because I wanted you to have something that’s *ours*.
+Something you can open and feel how much I’m thinking about you.
+
+Thank you for being you, for your warmth, your patience, your sweetness,
+and the way you make even normal days feel special.
+
+I’m so proud to be yours.
+I love you. 💜
+
+— ${YOUR_NAME}
+  `.trim();
+
+  // ====== HELPERS ======
+  function nowInTimeZoneDateParts(tz){
+    const f = new Intl.DateTimeFormat("en-CA", {
+      timeZone: tz,
+      year:"numeric", month:"2-digit", day:"2-digit",
+      hour:"2-digit", minute:"2-digit", second:"2-digit",
+      hour12:false
+    });
+    const parts = f.formatToParts(new Date());
+    const get = (type) => parts.find(p => p.type === type)?.value;
+    return {
+      year: Number(get("year")),
+      month: Number(get("month")),
+      day: Number(get("day")),
+      hour: Number(get("hour")),
+      minute: Number(get("minute")),
+      second: Number(get("second")),
+    };
+  }
+
+  // Convert a "timezone local date-time" to a real UTC timestamp by searching offset.
+  // We do a small iterative search around the target time to find matching TZ local time.
+  function tzLocalToUtcTimestamp(tz, y, mo, d, hh, mm, ss){
+    // initial guess: treat as UTC
+    let guess = Date.UTC(y, mo-1, d, hh, mm, ss);
+
+    // refine: adjust guess until its tz local parts match target parts
+    for (let i=0; i<8; i++){
+      const parts = nowInTimeZoneDatePartsAt(tz, guess);
+      const diffSeconds =
+        (parts.year - y) * 31536000 +
+        (parts.month - mo) * 2592000 +
+        (parts.day - d) * 86400 +
+        (parts.hour - hh) * 3600 +
+        (parts.minute - mm) * 60 +
+        (parts.second - ss);
+
+      if (diffSeconds === 0) return guess;
+      // move opposite direction of diff
+      guess -= diffSeconds * 1000;
+    }
+    return guess;
+  }
+
+  function nowInTimeZoneDatePartsAt(tz, utcTimestamp){
+    const f = new Intl.DateTimeFormat("en-CA", {
+      timeZone: tz,
+      year:"numeric", month:"2-digit", day:"2-digit",
+      hour:"2-digit", minute:"2-digit", second:"2-digit",
+      hour12:false
+    });
+    const parts = f.formatToParts(new Date(utcTimestamp));
+    const get = (type) => parts.find(p => p.type === type)?.value;
+    return {
+      year: Number(get("year")),
+      month: Number(get("month")),
+      day: Number(get("day")),
+      hour: Number(get("hour")),
+      minute: Number(get("minute")),
+      second: Number(get("second")),
+    };
+  }
+
+  function pad2(n){ return String(n).padStart(2, "0"); }
+
+  // ====== ELEMENTS ======
+  const lock = document.getElementById("lock");
+  const content = document.getElementById("content");
+  const statusPill = document.getElementById("statusPill");
+  const subtitle = document.getElementById("subtitle");
+  const hint = document.getElementById("hint");
+
+  const dEl = document.getElementById("d");
+  const hEl = document.getElementById("h");
+  const mEl = document.getElementById("m");
+  const sEl = document.getElementById("s");
+
+  const openLetterBtn = document.getElementById("openLetterBtn");
+  const copyBtn = document.getElementById("copyBtn");
+  const kissBtn = document.getElementById("kissBtn");
+  const kissCountEl = document.getElementById("kissCount");
+  const letterEl = document.getElementById("letter");
+  const previewBtn = document.getElementById("previewBtn");
+
+  // ====== COUNTDOWN LOGIC ======
+  const unlockUtc = tzLocalToUtcTimestamp(TIME_ZONE, UNLOCK_Y, UNLOCK_M, UNLOCK_D, 0, 0, 0);
+
+  function tick(){
+    const now = Date.now();
+    let diff = unlockUtc - now;
+
+    if (diff <= 0){
+      unlock();
+      return;
+    }
+
+    const totalSeconds = Math.floor(diff / 1000);
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const mins = Math.floor((totalSeconds % 3600) / 60);
+    const secs = totalSeconds % 60;
+
+    dEl.textContent = String(days);
+    hEl.textContent = pad2(hours);
+    mEl.textContent = pad2(mins);
+    sEl.textContent = pad2(secs);
+  }
+
+  let unlocked = false;
+  function unlock(){
+    if (unlocked) return;
+    unlocked = true;
+
+    // enable content + interactions
+    content.setAttribute("aria-hidden", "false");
+    openLetterBtn.disabled = false;
+    copyBtn.disabled = false;
+    kissBtn.disabled = false;
+
+    statusPill.textContent = "🔓 Unlocked — Happy Valentine’s Day!";
+    subtitle.textContent = "You can touch everything now. Go on 🫶";
+    hint.textContent = "Unlocked 💛";
+
+    // fade overlay
+    lock.classList.add("unlocking");
+    setTimeout(() => lock.classList.add("hidden"), 950);
+
+    // focus first meaningful control
+    openLetterBtn.focus();
+  }
+
+  // ====== INTERACTIONS ======
+  let opened = false;
+  openLetterBtn.addEventListener("click", () => {
+    opened = !opened;
+    letterEl.textContent = opened ? FINAL_LETTER : "Tap again if you want to close it (but why 😌).";
+    openLetterBtn.textContent = opened ? "Close letter 🫣" : "Open letter ✨";
+  });
+
+  copyBtn.addEventListener("click", async () => {
+    try{
+      await navigator.clipboard.writeText(FINAL_LETTER);
+      copyBtn.textContent = "Copied ✅";
+      setTimeout(() => (copyBtn.textContent = "Copy sweet note"), 1400);
+    }catch{
+      copyBtn.textContent = "Copy failed";
+      setTimeout(() => (copyBtn.textContent = "Copy sweet note"), 1400);
+    }
+  });
+
+  let kisses = 0;
+  kissBtn.addEventListener("click", () => {
+    kisses++;
+    kissCountEl.textContent = `${kisses} ${kisses === 1 ? "kiss" : "kisses"}`;
+    spawnHeart();
+  });
+
+  // Preview button on lock screen (still non-interactive behind lock)
+  previewBtn.addEventListener("click", () => {
+    const preview = `This unlocks on Feb 14.\n\nP.S. I made this for you.\n\n— ${YOUR_NAME}`;
+    alert(preview);
+  });
+
+  // ====== FLOATING HEARTS ======
+  const floaters = document.getElementById("floaters");
+  function spawnHeart(){
+    const el = document.createElement("div");
+    el.className = "floater";
+    el.textContent = Math.random() > 0.5 ? "💜" : "💛";
+    el.style.left = (Math.random() * 90 + 5) + "%";
+    el.style.animationDuration = (Math.random() * 2.5 + 5.5) + "s";
+    el.style.fontSize = (Math.random() * 10 + 18) + "px";
+    el.style.opacity = "0";
+    floaters.appendChild(el);
+    setTimeout(() => el.remove(), 8000);
+  }
+
+  // spawn subtle ambient floaters (not too many)
+  let ambientTimer = setInterval(() => {
+    if (!unlocked && Math.random() < 0.6) spawnHeart();
+    if (unlocked && Math.random() < 0.35) spawnHeart();
+  }, 900);
+
+// ====== DEV BYPASS (secret code) ======
+const DEV_CODE = ["m","i","c","k"]; // change to something only you know
+let devBuffer = [];
+
+window.addEventListener("keydown", (e) => {
+  // ignore if user is typing in an input (you don't have any now, but safe)
+  const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+  if (tag === "input" || tag === "textarea") return;
+
+  devBuffer.push(e.key.toLowerCase());
+  if (devBuffer.length > DEV_CODE.length) devBuffer.shift();
+
+  if (DEV_CODE.every((ch, i) => devBuffer[i] === ch)) {
+    unlock(); // instantly unlock for testing
+  }
+});
+
+
+  // ====== INITIALIZE STATE ======
+  function init(){
+    // keep content non-focusable while locked by disabling controls
+    content.setAttribute("aria-hidden", "true");
+    openLetterBtn.disabled = true;
+    copyBtn.disabled = true;
+    kissBtn.disabled = true;
+
+    // If already past unlock time, unlock instantly
+    if (Date.now() >= unlockUtc) unlock();
+    tick();
+    setInterval(tick, 250);
+  }
+  init();
+</script>
+</body>
+</html>
